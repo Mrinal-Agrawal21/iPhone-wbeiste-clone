@@ -5,11 +5,6 @@ import * as THREE from 'three'
 function Model({ item, size, ...props }) {
   const { nodes, materials } = useGLTF('/models/scene.glb')
   const texture = useTexture(item.img)
-  
-  // Add null checks
-  if (!nodes || !materials) {
-    return null; // or return a loading state
-  }
 
   useEffect(() => {
     Object.entries(materials).map((material) => {
@@ -26,28 +21,15 @@ function Model({ item, size, ...props }) {
       material[1].needsUpdate = true;
     });
   }, [materials, item]);
-  // Helper function to safely get node with geometry
-  const getMeshNode = (nodeName, material, position = [0, 0, 0]) => {
-    const node = nodes[nodeName];
-    if (!node || !node.geometry) {
-      console.warn(`Node ${nodeName} not found or has no geometry`);
-      return null;
-    }
-    return (
+  return (
+    <group {...props} dispose={null}>
       <mesh
         castShadow
         receiveShadow
-        geometry={node.geometry}
-        material={material}
+        geometry={nodes.ttmRoLdJipiIOmf.geometry}
+        material={materials.hUlRcbieVuIiOXG}
         scale={0.01}
-        position={position}
       />
-    );
-  };
-
-  return (
-    <group {...props} dispose={null}>
-      {getMeshNode('ttmRoLdJipiIOmf', materials.hUlRcbieVuIiOXG)}
       <mesh
         castShadow
         receiveShadow
